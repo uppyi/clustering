@@ -5,11 +5,12 @@
 #include <vector>
 struct Clusterisation {
     std::vector<std::vector<float>> objects;
-    int f1, f2;
+    int f1, f2, k;
     
-    Clusterisation(std::string filename);
+    Clusterisation(std::string filename, int f1 = 3, int f2 = 4);
     void set_f(int f1, f2);
-    
+    void set_k(int k);
+  
     std::vector<Cluster> clusterise();
     std::vector<std::vector<float>> get_dist_matrix();
     void visualise(const std::vector<std::vector<float>>& extra_objects);
@@ -20,7 +21,7 @@ struct Clusterisation {
 #include <fstream>
 #include <iostream>
 #include <sstream>
-Clusterisation::Clusterisation(std::string filename) {
+Clusterisation::Clusterisation(std::string filename, int f1 = 3, int f2 = 4, int k = 4) {
     std::cout << "Чтение объектов из файла...\n"; 
     std::ifstream reader(filename);
     if (!reader.is_open()) {
@@ -39,11 +40,17 @@ Clusterisation::Clusterisation(std::string filename) {
     }
     reader.close();
     std::cout << "Объекты успешно прочитаны. Прочитано " << objects.size() << " объектов.\n";
+    this->set_f(f1, f2);
+    this->set_k(k);
 }
 
 void Clusterisation::set_f(int f1, f2) {
     this->f1 = f1;
     this->f2 = f2;
+}
+
+void Clusterisation::set_k(int k) {
+    this->k = k;
 }
 
 #include "extras.h"
@@ -67,9 +74,13 @@ std::vector<std::vector<float>> Clusterisation::get_dist_matrix(int f1, int f2) 
     return dist_matrix;
 }
 
+std::vector<Cluster> Clusterisation::clusterise() {
+    std::vector<Cluster> clusters(k);
+    // tbi
+}
+
 void visualise(const std::vector<int>& extra_objects_ids) {
-    using ebi = extra_objects_ids;
-    
+    // to be implemented
 }
 
 #endif
