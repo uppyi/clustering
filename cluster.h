@@ -15,7 +15,7 @@ struct Cluster {
 #ifdef CLUSTER_IMP
 
 #include <random>
-Point Cluster::random_point() {
+Point Cluster::random_point() { // Взять случайную точку из кластера
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> distrib(0, points.size() - 1);
@@ -24,7 +24,7 @@ Point Cluster::random_point() {
 }
 
 #include "extras.h"
-bool Cluster::median_update_center() {
+bool Cluster::median_update_center() { // Смещение центра кластера в "среднюю" точку
     std::vector<float> firsts{}, seconds{};
     for (const auto& p : points) {
 	firsts.push_back(p.first);
@@ -37,7 +37,7 @@ bool Cluster::median_update_center() {
     return true;
 }
 
-bool Cluster::mean_update_center() {
+bool Cluster::mean_update_center() { // Смещение центра кластера в точку, координаты которой равны покоординатным медианам точек
     std::vector<float> firsts{}, seconds{};
     for (const auto& p : points) {
 	firsts.push_back(p.first);
